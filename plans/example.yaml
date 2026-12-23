@@ -1,0 +1,79 @@
+# Example weekly plan: every option wyuploader understands.
+# Copy it (or run `wyuploader new ...`) for each week, e.g. plans/2026-12-21.yaml
+#
+# How values combine (later wins):
+#   defaults  ->  defaults.youtube / defaults.bilibili  ->  video  ->  video.youtube / video.bilibili
+# So set things once in `defaults`, and override per video or per platform only when needed.
+
+timezone: Asia/Shanghai     # times below without an explicit offset use this zone
+base_dir: ../videos         # relative file/cover paths are resolved from here (relative to this file)
+
+defaults:
+  platforms: [youtube, bilibili]   # which platforms each video goes to
+  tags: [vlog, daily life]
+  description_suffix: |            # appended to every description
+    ——
+    Thanks for watching! Subscribe for a new video every day.
+
+  youtube:
+    category_id: 22                # 22 People & Blogs, 19 Travel, 24 Entertainment, 27 Education, 28 Sci & Tech, 10 Music, 20 Gaming
+    made_for_kids: false           # required by YouTube
+    privacy: public                # public | unlisted | private (ignored when publish_at is set: goes public then)
+    notify_subscribers: true
+    license: youtube               # youtube | creativeCommon
+    embeddable: true
+    public_stats_viewable: true
+    default_language: zh-CN
+    default_audio_language: zh-CN
+    contains_synthetic_media: false  # "altered or synthetic content" disclosure
+    playlist: Daily Vlog 2026      # playlist name or ID; can also be a list
+    create_playlist_if_missing: false
+    playlist_privacy: public       # used only when creating a missing playlist
+
+  bilibili:
+    # timezone: Asia/Shanghai      # read publish_at in this zone on Bilibili only (also works under youtube:)
+    tid: 21                        # zone (分区) id. List: wyuploader bilibili-zones
+    original: true                 # 自制 (true) or 转载 (false, then `source` is required)
+    # source: https://...
+    no_reprint: true               # 未经作者授权禁止转载
+    allow_recreate: false          # 允许二创
+    close_reply: false             # 关闭评论
+    close_danmu: false             # 关闭弹幕
+    selection_reply: false         # 精选评论
+    dolby: false
+    lossless_music: false
+    dynamic: ""                    # 粉丝动态 text, max 233 chars
+    # topic_id: 12345              # 话题 (optional)
+    # season: 我的日常合集           # 合集 name or id (experimental, see README)
+    # section: 正片                 # section inside the 合集 (default: first)
+    # line: QN                     # upload line QN | WS | BLDSA; leave out to auto-pick
+
+videos:
+  - id: mon                        # short unique id (used in the progress file)
+    file: 2026-12-21.mp4
+    cover: 2026-12-21.jpg          # YouTube: jpg/png ≤ 50 MB, 1280x720 recommended
+    title: Monday — a quiet day at home
+    description: |
+      What I did today.
+    tags: [home, cooking]          # replaces default tags
+    publish_at: 2026-12-21 18:00
+
+  - id: tue
+    file: 2026-12-22.mp4
+    cover: 2026-12-22.jpg
+    title: Tuesday — walking by the river
+    description: A long walk.
+    publish_at: 2026-12-22 18:00
+    youtube:
+      title: "Tuesday walk | Riverside 4K"   # different title on YouTube only
+      playlist: [Daily Vlog 2026, Walks]
+    bilibili:
+      title: 周二｜河边散步
+      tags: [散步, vlog, 日常]
+
+  - id: wed-yt-only
+    file: 2026-12-23.mp4
+    cover: 2026-12-23.jpg
+    title: Wednesday short
+    publish_at: 2026-12-23 12:00
+    platforms: [youtube]           # this one only goes to YouTube

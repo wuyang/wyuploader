@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.egg-info/
+# Login tokens and cookies: never commit these
+secrets/
+# Upload progress files written next to each plan
+*.state.json
+
+# Track only the example plan
+plans/*
+!plans/example.yaml
